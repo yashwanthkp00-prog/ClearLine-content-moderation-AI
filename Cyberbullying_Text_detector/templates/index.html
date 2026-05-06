@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClearLine — Content Moderation AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">CL</span>
+      <span class="logo-text">ClearLine</span>
+    </div>
+    <nav class="nav">
+      <a class="nav-item active" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+      <a class="nav-item" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Analyze Text
+      </a>
+      <a class="nav-item" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        Analytics
+      </a>
+      <a class="nav-item" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        Safety Rules
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="model-badge">
+        <span class="dot"></span>
+        Model Active
+      </div>
+      <p class="model-name">TF-IDF · LogReg</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Content Moderation</h1>
+        <p class="page-sub">Paste text below to detect cyberbullying, threats, and hate speech.</p>
+      </div>
+      <div class="topbar-right">
+        <div class="status-pill">
+          <span class="dot green"></span> System Online
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <p class="stat-label">Total Analyzed</p>
+        <p class="stat-value" id="stat-total">0</p>
+      </div>
+      <div class="stat-card danger">
+        <p class="stat-label">Harmful</p>
+        <p class="stat-value" id="stat-harmful">0</p>
+      </div>
+      <div class="stat-card safe">
+        <p class="stat-label">Safe</p>
+        <p class="stat-value" id="stat-safe">0</p>
+      </div>
+      <div class="stat-card warn">
+        <p class="stat-label">Hate Speech</p>
+        <p class="stat-value" id="stat-hate">0</p>
+      </div>
+      <div class="stat-card orange">
+        <p class="stat-label">Threats</p>
+        <p class="stat-value" id="stat-threat">0</p>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Analyze Content</h2>
+          <span class="panel-hint">One comment per line</span>
+        </div>
+        <textarea id="input-text" placeholder="Paste social media comments here, one per line...
+Example:
+You're so talented, keep it up!
+I hate people like you
+I'll find you and make you pay"></textarea>
+        <div class="btn-row">
+          <button class="btn-secondary" onclick="loadExample()">Load example</button>
+          <button class="btn-primary" onclick="analyze()" id="analyze-btn">
+            <span id="btn-text">Analyze</span>
+            <span id="btn-loader" style="display:none">Analyzing...</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Breakdown</h2>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="pie-chart"></canvas>
+          <div class="chart-placeholder" id="chart-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v4l3 3"/>
+            </svg>
+            <p>Run analysis to see breakdown</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel results-panel" id="results-section" style="display:none">
+      <div class="panel-header">
+        <h2 class="panel-title">Results</h2>
+        <button class="btn-ghost" onclick="clearResults()">Clear</button>
+      </div>
+      <div id="results-list"></div>
+    </section>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
